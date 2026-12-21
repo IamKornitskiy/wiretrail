@@ -1,18 +1,16 @@
-import { useState } from "react";
-import reactLogo from "./assets/logo.svg";
-import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
+import MenuBar from "./components/MenuBar";
+import Toolbar from "./components/Toolbar";
+import EditorCanvas from "./components/EditorCanvas";
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
-
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
-
-  return;
+  return (
+    <main className="container">
+      <MenuBar />
+      <Toolbar />
+      <EditorCanvas />
+    </main>
+  );
 }
 
 export default App;

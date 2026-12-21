@@ -1,0 +1,47 @@
+# Node.js dependencies and Vite build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Rust / Cargo and Tauri generated files
+/target/
+**/src-tauri/target/
+**/src-tauri/gen/schemas/
+
+# Test and lint output
+coverage/
+.eslintcache
+
+# Logs and temporary files
+logs/
+*.log
+*.local
+*.swp
+*.swo
+*~
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+/.aws/
+
+# Editor and IDE settings
+**/.vscode/*
+!**/.vscode/launch.json
+!**/.vscode/tasks.json
+!**/.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+

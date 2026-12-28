@@ -1,6 +1,6 @@
 export default function MenuBar() {
     return (
-        <div>
+        <div className="menu-bar">
             MenuBar
         </div>
     )

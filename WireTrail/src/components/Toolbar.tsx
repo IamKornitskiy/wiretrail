@@ -1,6 +1,6 @@
 export default function Toolbar() {
     return (
-        <div>
+        <div className="toolbar">
             Toolbar
         </div>
     )

@@ -5,8 +5,7 @@ interface BatteryProps {
 }
 
 export default function Battery({ x, y, reverse }: BatteryProps) {
-    return (
-        
+    return (        
             <g transform={`translate(${x} ${y})`}>
                 <g stroke="black" strokeWidth={1} fill="none">
                     <rect x={0} y={0} width="100" height="60"/>

@@ -4,15 +4,16 @@ import Toolbar from "./components/Toolbar";
 import EditorCanvas from "./components/EditorCanvas";
 import { useState } from "react";
 import type { BatteryInstance } from "./types/BatteryInstance";
+import type { FuseInstance } from "./types/FuseInstance";
 
 const initialBatteries: BatteryInstance[] = [
-    { id: 1, x: 10, y: 10, reverse: false },
-    { id: 2, x: 120, y: 10, reverse: true },
-    { id: 3, x: 230, y: 10, reverse: false },
 ];
+const initialFuses: FuseInstance[] = [
+]
 
 function App() {
     const [batteries, setBatteries] = useState<BatteryInstance[]>(initialBatteries);
+    const [fuses, setFuses] = useState<FuseInstance[]>(initialFuses);
 
     function addBattery() {
         setBatteries(previous => {
@@ -29,11 +30,26 @@ function App() {
         });
     }
 
+    function addFuse() {
+      setFuses(previous => {
+        const lastFuse = previous[previous.length -1];
+
+        const newFuse: FuseInstance = {
+          id: Math.max(0, ...previous.map(fuse => fuse.id)) + 1,
+          x: lastFuse ? lastFuse.x + 90 : 10,
+          y: 10,
+          value: 14,
+        };
+
+        return [...previous, newFuse];
+      });
+    }
+
     return (
         <main className="container">
             <MenuBar />
-            <Toolbar onAddBattery={addBattery} />
-            <EditorCanvas batteries={batteries} />
+            <Toolbar onAddBattery={addBattery} onAddFuse={addFuse} />
+            <EditorCanvas batteries={batteries} fuses={fuses} />
         </main>
     );
 }

@@ -9,5 +9,7 @@ export function createComponent(
     switch (type) {
         case "battery":
             return { id, type, x, y, reverse: false };
+        case "fuse":
+            return { id, type, x, y, amperage: 10 };
     }
 }

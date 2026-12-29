@@ -4,12 +4,11 @@ import Toolbar from "./components/Toolbar";
 import EditorCanvas from "./components/EditorCanvas";
 import { useState } from "react";
 import type { ComponentType, ElectricalComponent } from "./types/ElectricalComponent";
-import type { FuseInstance } from "./types/FuseInstance";
 import { createComponent } from "./model/createComponent";
 
 function App() {
     const [components, setComponents] = useState<ElectricalComponent[]>([]);
-    const [fuses, setFuses] = useState<FuseInstance[]>([]);
+    const [selectedComponentId, setSelectedComponentId] = useState<number | null>(null);
 
     function addComponent(type: ComponentType) {
         setComponents(previous => {
@@ -23,27 +22,15 @@ function App() {
         });
     }
 
-    // Fuse still uses the old approach. Migrate it as the next exercise.
-    function addFuse() {
-        setFuses(previous => {
-            const lastFuse = previous[previous.length - 1];
-
-            const newFuse: FuseInstance = {
-                id: Math.max(0, ...previous.map(fuse => fuse.id)) + 1,
-                x: lastFuse ? lastFuse.x + 90 : 10,
-                y: 90,
-                value: 14,
-            };
-
-            return [...previous, newFuse];
-        });
-    }
-
     return (
         <main className="container">
             <MenuBar />
-            <Toolbar onAddComponent={addComponent} onAddFuse={addFuse} />
-            <EditorCanvas components={components} fuses={fuses} />
+            <Toolbar onAddComponent={addComponent} />
+            <EditorCanvas
+                components={components}
+                selectedComponentId={selectedComponentId}
+                onSelectComponent={setSelectedComponentId}
+            />
         </main>
     );
 }

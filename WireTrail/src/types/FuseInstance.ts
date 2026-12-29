@@ -1,6 +1,6 @@
-export interface FuseInstance {
-    id: number;
-    x: number;
-    y: number;
-    value: number;
+import type { BaseComponentInstance } from "./BaseComponentInstance";
+
+export interface FuseInstance extends BaseComponentInstance {
+    type: "fuse"
+    amperage: number;
 }

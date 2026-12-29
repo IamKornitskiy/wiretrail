@@ -1,26 +1,34 @@
+import type { ReactElement } from "react";
 import Battery from "./electrical/Battery";
-import type { BatteryInstance } from "../types/BatteryInstance";
 import Fuse from "./electrical/Fuse";
 import type { FuseInstance } from "../types/FuseInstance";
+import type { ElectricalComponent } from "../types/ElectricalComponent";
 
 interface EditorCanvasProps {
-    batteries: BatteryInstance[];
+    components: ElectricalComponent[];
     fuses: FuseInstance[];
 }
 
-export default function EditorCanvas({ batteries, fuses }: EditorCanvasProps) {
+function renderComponent(component: ElectricalComponent): ReactElement {
+    switch (component.type) {
+        case "battery":
+            return (
+                <Battery
+                    key={component.id}
+                    x={component.x}
+                    y={component.y}
+                    reverse={component.reverse}
+                />
+            );
+    }
+}
+
+export default function EditorCanvas({ components, fuses }: EditorCanvasProps) {
     return (
         <div className="editor-canvas">
             <svg width="100%" height="100%" viewBox="0 0 800 600">
-                {batteries.map(battery => (
-                    <Battery
-                        key={battery.id}
-                        x={battery.x}
-                        y={battery.y}
-                        reverse={battery.reverse}
-                    />
-                ))}
-                
+                {components.map(renderComponent)}
+
                 {fuses.map(fuse => (
                     <Fuse
                         key={fuse.id}

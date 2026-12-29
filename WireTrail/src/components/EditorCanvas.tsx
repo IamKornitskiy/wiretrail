@@ -1,7 +1,7 @@
 import Battery from "./electrical/Battery";
 import type { BatteryInstance } from "../types/BatteryInstance";
 import Fuse from "./electrical/Fuse";
-import { FuseInstance } from "../types/FuseInstance";
+import type { FuseInstance } from "../types/FuseInstance";
 
 interface EditorCanvasProps {
     batteries: BatteryInstance[];
@@ -21,12 +21,12 @@ export default function EditorCanvas({ batteries, fuses }: EditorCanvasProps) {
                     />
                 ))}
                 
-                {fuses.map(fuses => (
+                {fuses.map(fuse => (
                     <Fuse
-                        key={fuses.id}
-                        x={fuses.x}
-                        y={fuses.y}
-                        value={fuses.value}
+                        key={fuse.id}
+                        x={fuse.x}
+                        y={fuse.y}
+                        value={fuse.value}
                     />
                 ))}
             </svg>

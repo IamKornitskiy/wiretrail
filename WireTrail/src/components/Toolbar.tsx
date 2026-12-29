@@ -1,7 +1,11 @@
-export default function Toolbar() {
+interface ToolbarProps {
+    onAddBattery: () => void;
+}
+
+export default function Toolbar({ onAddBattery }: ToolbarProps) {
     return (
         <div className="toolbar">
-            Toolbar
+            <button onClick={onAddBattery}>Add battery</button>
         </div>
-    )
+    );
 }
